@@ -1,4 +1,5 @@
 // Contenido de cada día del calendario. Edita libremente títulos, emojis y textos.
+// Para tachar una palabra, ponla entre ~~ (ej.: ~~Gupta~~).
 // "media" es la foto (o vídeo .mp4) de la carpeta fotos/ que aparece al voltear la tarjeta.
 window.ADVENT_DAYS = [
   { emoji: "🎄", title: "¡Empieza la magia!", text: "Hoy arranca diciembre y con él nuestra cuenta atrás. Cada día tendrás un pequeño regalo aquí, porque tú te mereces que la Navidad dure todo el mes. El recuerdo de hoy es el día que arrancó nuestra historia.", media: "fotos/9.mp4" },
@@ -13,7 +14,7 @@ window.ADVENT_DAYS = [
   { emoji: "🚔", title: "Cop cuties", text: "Cop cuties, cute and on duty\nNavy blue booties\nGo ahead and lock me up\nArrest me but make it sexy\nArrest me but make it sexy", media: "fotos/6.jpg" },
   { emoji: "💃", title: "Dembow y reguetón", text: "Dembow y reguetón (y Ángel pierde su teléfono).", media: "fotos/12.jpg" },
   { emoji: "🥪", title: "Lo que más amas", text: "Io, lo que más amas 🤓", media: "fotos/11.jpg" },
-  { emoji: "😴", title: "Angeli Siesta", text: "Angeli G̶u̶p̶t̶a̶ Siesta. Tu vida se trata de comer, dormir y cagar.", media: "fotos/13.jpg" },
+  { emoji: "😴", title: "Angeli Siesta", text: "Angeli ~~Gupta~~ Siesta. Tu vida se trata de comer, dormir y cagar.", media: "fotos/13.jpg" },
   { emoji: "🤓", title: "Esta foto", text: "Me hace demasiada gracia esta foto.", media: "fotos/14.jpg" },
   { emoji: "🍌", title: "Angeliplátano", text: "Angeliplátano al habla.", media: "fotos/15.jpg" },
   { emoji: "🧻", title: "Manías", text: "Las manías que no tienen sentido de Angelipan.", media: "fotos/16.jpg" },

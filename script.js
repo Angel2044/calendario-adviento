@@ -168,7 +168,13 @@
     document.getElementById("modal-day").textContent = `${day} de diciembre`;
     document.getElementById("modal-emoji").textContent = d.emoji;
     document.getElementById("modal-title").textContent = d.title;
-    document.getElementById("modal-text").textContent = d.text;
+    const textEl = document.getElementById("modal-text");
+    textEl.replaceChildren(...d.text.split("~~").map((part, i) => {
+      if (i % 2 === 0) return part;
+      const s = document.createElement("s");
+      s.textContent = part;
+      return s;
+    }));
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.classList.add("modal-open");
