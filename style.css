@@ -205,26 +205,73 @@ main { position: relative; z-index: 1; padding: .6rem 1rem 2rem; }
 .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1.2rem; }
 .modal[hidden] { display: none; }
 .modal__backdrop { position: absolute; inset: 0; background: rgba(8, 20, 14, .72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: fade .25s; }
-.modal__card {
+.flip {
   position: relative;
   width: 100%;
   max-width: 420px;
-  max-height: 88vh;
+  perspective: 1400px;
+  animation: pop .45s cubic-bezier(.2, 1.4, .4, 1);
+}
+.flip__inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.4, .2, .2, 1);
+}
+.flip.has-media .flip__inner { cursor: pointer; }
+.flip.is-flipped .flip__inner { transform: rotateY(180deg); }
+.flip__face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 24px;
+  box-shadow: 0 0 0 6px var(--red), 0 0 0 9px var(--gold), 0 20px 50px rgba(0,0,0,.5);
+}
+.modal__card {
+  max-height: 86vh;
   overflow-y: auto;
   background: var(--cream);
   color: #3a1d1d;
-  border-radius: 24px;
-  padding: 2.2rem 1.5rem 1.6rem;
+  padding: 2.2rem 1.5rem 1.4rem;
   text-align: center;
-  border: 6px solid transparent;
-  background-clip: padding-box;
-  box-shadow: 0 0 0 6px var(--red), 0 0 0 9px var(--gold), 0 20px 50px rgba(0,0,0,.5);
-  animation: pop .45s cubic-bezier(.2, 1.4, .4, 1);
 }
+.flip__back {
+  transform: rotateY(180deg);
+  background: var(--cream);
+  padding: .8rem .8rem .6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+.flip:not(.has-media) .flip__back,
+.flip:not(.has-media) #hint-front { display: none; }
+.flip__media { width: 100%; display: flex; justify-content: center; }
+.flip__media img,
+.flip__media video {
+  display: block;
+  max-width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #1b0f0f;
+}
+.flip__hint {
+  margin-top: .9rem;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--green);
+  opacity: .85;
+  animation: pulse 2s ease-in-out infinite;
+}
+.flip__hint--back { margin-top: 0; color: var(--red); }
+@keyframes pulse { 50% { opacity: .45; } }
 .modal__close {
-  position: absolute; top: .4rem; right: .6rem;
+  position: absolute; top: .5rem; right: .5rem;
+  z-index: 5;
   width: 44px; height: 44px;
-  border: none; background: none;
+  border: none; border-radius: 50%;
+  background: rgba(255, 248, 236, .9);
   font-size: 2rem; line-height: 1;
   color: var(--red);
   cursor: pointer;

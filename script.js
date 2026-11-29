@@ -123,9 +123,48 @@
     }
   }
 
+  const flip = document.getElementById("flip");
+  const mediaBox = document.getElementById("modal-media");
+
+  function setFlipped(on) {
+    flip.classList.toggle("is-flipped", on);
+    const video = mediaBox.querySelector("video");
+    if (video) on ? video.play().catch(() => {}) : video.pause();
+  }
+
+  function renderMedia(src) {
+    mediaBox.innerHTML = "";
+    flip.classList.toggle("has-media", Boolean(src));
+    if (!src) return;
+    let el;
+    if (/\.(mp4|webm|mov)$/i.test(src)) {
+      el = document.createElement("video");
+      el.src = src;
+      el.poster = src.replace(/\.\w+$/, "-poster.jpg");
+      el.loop = true;
+      el.muted = true;
+      el.playsInline = true;
+      el.setAttribute("playsinline", "");
+      el.preload = "metadata";
+    } else {
+      el = document.createElement("img");
+      el.src = src;
+      el.alt = "Nuestro recuerdo";
+      el.decoding = "async";
+    }
+    mediaBox.appendChild(el);
+  }
+
+  flip.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]") || !flip.classList.contains("has-media")) return;
+    setFlipped(!flip.classList.contains("is-flipped"));
+  });
+
   let lastFocus = null;
   function openModal(day) {
     const d = DAYS[day - 1];
+    flip.classList.remove("is-flipped");
+    renderMedia(d.media);
     document.getElementById("modal-day").textContent = `${day} de diciembre`;
     document.getElementById("modal-emoji").textContent = d.emoji;
     document.getElementById("modal-title").textContent = d.title;
@@ -137,6 +176,7 @@
   }
 
   function closeModal() {
+    setFlipped(false);
     modal.hidden = true;
     document.body.classList.remove("modal-open");
     if (lastFocus) lastFocus.focus();
