@@ -288,7 +288,7 @@ main { position: relative; z-index: 1; padding: .6rem 1rem 2rem; }
 }
 .modal__emoji { font-size: 4rem; margin: .8rem 0 .3rem; animation: bounce 1.8s ease-in-out infinite; }
 .modal__title { font-family: "Mountains of Christmas", cursive; font-size: 2rem; color: var(--green); line-height: 1.1; margin-bottom: .7rem; }
-.modal__text { font-size: 1.05rem; line-height: 1.6; }
+.modal__text { font-size: 1.05rem; line-height: 1.6; white-space: pre-line; }
 .modal__sign { margin-top: 1.1rem; font-weight: 700; color: var(--red); }
 
 @keyframes pop { from { transform: scale(.6) rotate(-4deg); opacity: 0; } to { transform: none; opacity: 1; } }
