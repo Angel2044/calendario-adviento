@@ -24,7 +24,7 @@ window.ADVENT_DAYS = [
   { emoji: "🇬🇧", title: "London", text: "Nuestro viaje a London.", media: "fotos/20.jpg" },
   { emoji: "🙌", title: "¡Esto es un atraco!", text: "Manos arriba, esto es un atraco.", media: "fotos/21.jpg" },
   { emoji: "💇‍♀️", title: "Recién peinada", text: "Dice estar peinada. Spoiler: no lo está.", media: "fotos/22.jpg" },
-  { emoji: "🎀", title: "Lazo rojo", text: "Me pondría un lazo rojo y me metería debajo del árbol, porque lo único que quiero regalarte es todo mi tiempo.", media: "fotos/23.jpg" },
-  { emoji: "🌙", title: "Nochebuena", text: "Esta noche es mágica. Papá Noel está de camino… pero yo ya tengo mi deseo cumplido: estar contigo. ¡Feliz Nochebuena!", media: "fotos/24.jpg" },
-  { emoji: "❤️", title: "¡Feliz Navidad!", text: "Lo logramos: 25 días de cuenta atrás y hoy por fin es Navidad. Gracias por hacer de cada día un regalo. Te quiero muchísimo. ¡Feliz Navidad, mi amor!", media: "fotos/25.jpg" }
+  { emoji: "😃", title: "Siendo ella", text: "Angelipan haciendo no sé qué exactamente, pero siendo ella 😃", media: "fotos/23.jpg" },
+  { emoji: "🧸", title: "Yuyuuu", text: "Yuyuuu, ¡vivan los yuyus! Y más si son de Disney.", media: "fotos/24.jpg" },
+  { emoji: "😎", title: "Angeli Dictador", text: "Angeli Dictador, Angeli dictadooorr. Para que nunca se te olvide quién manda 😎", media: "fotos/25.jpg" }
 ];
