@@ -3,7 +3,7 @@
   const STORAGE_KEY = "adviento-abiertos";
   const params = new URLSearchParams(location.search);
   // Ponlo a true para que cada día solo se abra cuando llegue su fecha de diciembre
-  const BLOQUEO_ACTIVO = false;
+  const BLOQUEO_ACTIVO = true;
 
   // ?preview muestra todo desbloqueado; ?dia=N simula que hoy es N de diciembre (para revisar)
   function unlockedUpTo() {
